@@ -23,7 +23,7 @@ python -m http.server 8080
 This is a static site, so any static host works:
 
 - **Netlify** — drag this whole folder onto app.netlify.com/drop
-- **GitHub Pages** — push the folder to a repo, enable Pages on the main branch
+- **GitHub Pages** — set Settings → Pages → Source to "GitHub Actions", then run **Publish site** from the Actions tab (`.github/workflows/pages.yml`). Run it again after each change. The link-preview tags in `index.html` use `https://pearlsclp.github.io/lordshomewebsite/`; change them if the address changes.
 - **Cloudflare Pages** — connect the repo, no build command, output = root
 - **Vercel** — import the folder, framework = "Other"
 
