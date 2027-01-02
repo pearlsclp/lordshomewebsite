@@ -1,6 +1,8 @@
 # Lord's Home Nepal — Website
 
-A warm, responsive, donation-focused single-page website for **Lord's Home Nepal** (Dharan-17, Sunsari, Koshi Province, Nepal).
+A warm, responsive, donation-focused multi-page website for **Lord's Home Nepal** (Dharan-04, Sunsari, Koshi Province, Nepal).
+
+**Live site:** https://lords-home-nepal.vercel.app
 
 Built with plain HTML5, CSS3, and vanilla JavaScript. **No build step, no npm, no framework.**
 
@@ -32,31 +34,38 @@ This is a static site, so any static host works:
 ## File structure
 
 ```
-index.html          All page sections and content
+index.html          Home — hero section + Who We Are / About section
+about.html          Who We Are — impact stats, Our Story, Board & Advisors, Legal & Certifications
+what-we-do.html     What We Do — the four care pillars
+gallery.html        Life at the Home — photo gallery with lightbox
+news.html           News & Updates — news cards with read-more modals
+donate.html         How To Help — eSewa giving details
+contact.html        Contact Us — email, phone, address, Facebook, YouTube, WhatsApp
 css/style.css       Design tokens, layout, components, responsive
-js/main.js          Nav, dropdowns, mobile menu, lightbox, modals, forms
-assets/             All photos and the logo (copied + renamed from the source resources)
-docs/               Design doc + implementation plan
+js/main.js          Nav, dropdowns, mobile menu, lightbox, modals, copy button, scroll reveal, active-page highlight
+assets/             All photos, documents and the logo
+docs/               Design docs + implementation plans
 ```
 
-## Page sections
+## Pages
 
-1. Utility bar (contact, Facebook, YouTube, quick links)
-2. Sticky navigation (logo + dropdown menus + Donate)
-3. Hero
-4. Mission + impact stats
-5. Who We Are / About
-6. What We Do (4 pillars)
-7. Life at the Home gallery (with lightbox)
-8. News & Updates (with "Read more" modals)
-9. Donation hub (NPR amounts + eSewa / Khalti / Bank Transfer)
-10. Footer (contact, newsletter, cost breakdown, trust marks)
+1. **Home** (`index.html`) — utility bar, sticky navigation, hero section, Who We Are / About section, footer
+2. **Who We Are** (`about.html`) — impact stats, About, Board Members & Advisors, Legal Registration & Certifications
+3. **What We Do** (`what-we-do.html`) — Education, Health & Dental Care, Sports & Recreation, Arts & Scouts
+4. **Life at the Home** (`gallery.html`) — photo gallery with lightbox
+5. **News & Updates** (`news.html`) — latest news cards with "Read more" modals
+6. **Donate** (`donate.html`) — eSewa giving number with copy button
+7. **Contact Us** (`contact.html`) — email, phone, address, Facebook, YouTube and WhatsApp
+
+The utility bar, sticky navigation, footer (contact, connect links, policy modals) and back-to-top button are shared markup on every page. Because there is no build step, each HTML file contains its own copy of that shared header and footer; update all pages when changing navigation or footer content.
 
 ## Editing content
 
-- **Text and sections:** edit `index.html`. Each section has a clear comment (`<!-- HERO -->`, `<!-- DONATE -->`, etc.).
+- **Text and sections:** edit the matching HTML file (`about.html`, `gallery.html`, `donate.html`, etc.). Each section has a clear comment (`<!-- HERO -->`, `<!-- DONATE -->`, etc.).
+- **Navigation or footer:** each page carries its own copy of the header and footer — apply the same change to every `.html` file.
 - **Colors and fonts:** edit the `:root` tokens at the top of `css/style.css`.
-- **Photos:** replace files in `assets/` (keep the same filenames or update the `src` in `index.html`).
+- **Photos:** pages load the `.webp` copies in `assets/`. To change a photo, save the new one as `.webp` under the same name (keep a large original beside it). Keep board portraits about 600 px wide.
+- **Not published:** `.vercelignore` keeps `docs/`, `.superpowers/`, test screenshots and this README off the live site.
 
 ---
 
@@ -64,18 +73,18 @@ docs/               Design doc + implementation plan
 
 These are intentionally easy to update:
 
-- [ ] **Full postal street address** — currently "Dharan-17, Sunsari / Koshi Province, Nepal".
-- [ ] **Number of children in care** — the hero stats currently show `18` (placeholder).
-- [ ] **Operational cost percentages** — footer donut shows 92 / 5 / 3 (placeholder split).
-- [ ] **Registration / charity number** — add to the footer legal line.
-- [ ] **Real giving channel** — the donation form is a demo and does **not** process payments. Add your eSewa ID / Khalti / bank details (or a payment link) and update the note in the Donate section.
+- [ ] **Full postal street address** — currently "Dharan-04, Sunsari / Koshi Province, Nepal".
+- [ ] **Number of children in care** — the About page stats currently show `18` (placeholder).
+- [ ] **Registration / charity number** — add it when available.
+- [x] **Giving channel** — donations are received by **eSewa** on `+977 9707933475` (eSewa only). The site never processes a payment; update the number in the Donate section if it changes.
 - [ ] **Instagram** — not supplied, so it is omitted. Add the link + icon if you have one.
 - [ ] **Exact founding year / milestones** if you want more detail.
 
 ## Contact wired in
 
 - Email: `lordshomenepal585@gmail.com`
-- Phone / WhatsApp: `+977 9851041095`
+- Phone / WhatsApp: `+977 9707933475`
+- Donation eSewa number: `+977 9707933475` (eSewa only)
 - Facebook: https://www.facebook.com/lordshomenepal
 - YouTube: https://www.youtube.com/@lordshomenepalchildren
 
